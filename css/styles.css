@@ -2,20 +2,44 @@
     box-sizing: border-box; 
 }
 
-html, body, nav, header, footer, main, section, h1, h2, h3, p, ul, li, button, a {
+html, body, nav, header, footer, main, section, article,h1, h2, h3, h4, p, ul, li, a {
     margin: 0;                 
     padding: 0;                
     font-family: Arial, sans-serif; 
 }
 
-
-/* Configuración del body principal */
 body {
     display: flex;              
     flex-direction: column;             
     background-color: #000000;           
 }
 
+h1{
+    font-size: 2rem;       
+    margin-top: 1rem;      
+}
+
+h2 {
+    font-size: 1.7rem;
+    margin: 0.3rem;
+    
+}
+
+h3 {
+    font-size: 1.4rem;
+    margin: 0;
+}
+
+h4 {
+    font-size: 1.2rem;
+    margin: 1rem 0;
+
+}
+
+p {
+    font-size: 1.1rem;       
+    margin: 0.5rem 0;      
+}
 
 .header {
     position: fixed;
@@ -61,7 +85,16 @@ body {
     
 }
 
-#main {
+hr {
+    display: block;
+    width: 100%;
+    height: 1px;
+    border: none;
+    background-color: #ffffff;
+    margin-bottom: 20px;
+}
+
+#about {
     position: relative;
     background-color: black;
     color: #ffffff; 
@@ -83,11 +116,6 @@ body {
     object-position: top;  
 }
 
-.about h1{
-    font-size: 2rem;       
-    margin-top: 1rem;      
-}
-
 .about__description {
     padding-top: 1rem;
     font-size: 1.2rem;       
@@ -99,14 +127,12 @@ body {
     margin-top: 1rem;
 }
 
+/*Estilo para los enlaces de redes sociales en secciónabout*/
 .about__socials-link {
     color: #ffffff;          
     padding: 1rem;
-    border-radius: 0.5rem;
     transition: transform 0.2s ease, opacity 0.2s ease;
 }
-
-
 
 .about__socials-email {
     cursor: text;
@@ -121,22 +147,194 @@ body {
 
 .about__socials-icon {
     width: 28px; 
+    height: auto;
+    display: block; 
+}
+
+
+#skills {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #5a5a5a;
+    color: #ffffff;
+    text-align: center;
+    padding: 1rem;
+    width: 50%;
+    border-radius: 20px;
+}
+
+.skills__header {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+
+
+.skills-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+}
+
+
+.skills-grid__icons-languages{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    
+}
+
+.skills__icon-languages {
+    width: 64px;
+    height: auto;
+
+}
+
+.skills__icon-svg {
+    color: #ffffff;
+}
+
+.skills__icon-svg-skills {
+    width: 35px;
+    height: auto;
+
+}
+
+.skills-grid__icons-frameworks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1rem;
+}
+
+/* Estilos específicos para los iconos svg de habilidades */
+.skills__icon-svg-react {
+    width: 70px;
+    height: auto;
+    color: #61DAFB;
+}
+
+.skills__icon-svg-nextjs {
+    width: 85px;
+    height: auto;
+}
+
+.skills__icon-tailwindcss {
+    width: 130px;
+    height: auto;
+}
+
+.skills-grid__icons-backend{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.skills__icon-backend {
+    width: 80px;
+    height: auto;
+    margin-top: 10px;
+}
+
+/*Focus en los iconos de habilidades para accesibilidad en navegadores*/
+.skills__icon-languages:focus-visible,
+.skills__icon-svg-react:focus-visible,
+.skills__icon-svg-nextjs:focus-visible,
+.skills__icon-tailwindcss:focus-visible,
+.skills__icon-backend:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 6px;
+    border-radius: 6px;
+}
+
+#projects {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #5a5a5a;
+    color: #ffffff;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 1rem;
+    width: 50%;
+    border-radius: 20px;
+}
+
+#experience {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #5a5a5a;
+    color: #ffffff;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 1rem;
+    width: 50%;
+    border-radius: 20px;
+}
+
+#education {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #5a5a5a;
+    color: #ffffff;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 1rem;
+    width: 50%;
+    border-radius: 20px;
+}
+
+#contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #5a5a5a;
+    color: #ffffff;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 1rem;
+    width: 50%;
+    border-radius: 20px;
+}
+
+.contact__socials {
+    display: inline-flex;
+    align-items: center;
+}
+
+.contact__socials-icon {
+    width: 28px; 
     height: 28px;
     display: block; 
 }
 
-.section h2 {
-    padding: 1.5rem;
+.contact__socials-link {
+    padding-right: 1rem;
+    color: #ffffff;          
+    border-radius: 0.5rem;
+    transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-.section h3 {
-    padding: 1rem;
+.contact__socials-email {
+    cursor: text;
+    color: #ffffff; 
+    padding-right: 1rem;
 }
 
-#contact h2{
-    margin:0;
-    padding-bottom:0;
+.contact__socials-link:hover {
+    opacity: 0.75;
+    transform: translateY(-2px);
 }
+
+
 
 .footer {
     background-color: #000000; 
@@ -149,6 +347,7 @@ body {
 
 .footer__text{               
     font-size: 1rem;
+    margin-bottom: 20px;
 }
 
 .footer__attribution{
