@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 *{
     margin: 0;
     padding: 0;
@@ -6,11 +7,47 @@
 }
 
 html, body {
+=======
+* {
+    box-sizing: border-box;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+html, body, nav, header, footer, main, section, article, h1, h2, h3, h4, p, ul, li, a, span{
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #000000;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-top: 1rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin: 0.3rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+>>>>>>> Stashed changes
     margin: 0;
     padding: 0;
     
 }
 
+<<<<<<< Updated upstream
 /* Configuración del body principal */
 body {
     display: flex;              
@@ -24,43 +61,68 @@ body {
 p,h1, h2, h3, a {
     color: white;
     text-align: justify;
+=======
+h4 {
+    font-size: 1.0rem;
+    margin: 1rem 0;
 }
 
+p {
+    font-size: 1.1rem;
+    margin: 0.5rem;
+>>>>>>> Stashed changes
+}
+
+/* Header y Navegación */
 .header {
     position: fixed;
+<<<<<<< Updated upstream
     z-index: 1000;
     display: flex;             
     align-items: center;       
     padding: 0;                                                 
     width: 100%;                         
     
+=======
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    width: 100%;
+    background-color: #000000;
+>>>>>>> Stashed changes
 }
 
-.nav-bar{
+.nav-bar {
     width: 100%;
     border: 2px solid #ccc;
     border-radius: 10px;
 }
 
-.nav__list{
+.nav__list {
     justify-content: center;
     display: flex;
     list-style: none;
 }
 
-.nav__item{
+.nav__item {
     display: inline-block;
     margin: 0px;
     padding: 20px;
     background-color: black;
     font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+<<<<<<< Updated upstream
     font-size: 20px;
+=======
+    font-size: 1.2rem;
+    color: #ffffff;
+>>>>>>> Stashed changes
     cursor: pointer;
-    border-radius: 5px;
     text-decoration: none;
-    
+    border-radius: 5px;
 }
 
+<<<<<<< Updated upstream
 .nav__item:hover{
     background-color: white;
     color: black;
@@ -68,7 +130,423 @@ p,h1, h2, h3, a {
     
 }
 
+=======
+.nav__item:hover {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.nav__item:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: -4px;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/*Se añade un margen para que al seleccionar un enlace del menú, el contenido no quede oculto detrás de la barra de navegacion fija*/
+#about, #skills, #projects, #experience, #education, #contact  {
+    scroll-margin-top: 95px;
+}
+
+.socials-link:focus-visible,
+.skill-item:focus-visible,.project-card__tech svg:focus-visible,
+.project-card__link:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 6px;
+    border-radius: 6px;
+}
+
+/* Línea separadora */
+hr {
+    display: block;
+    width: 100%;
+    height: 1px;
+    border: none;
+    background-color: #ffffff;
+    margin-bottom: 20px;
+}
+
+/* Contenedor principal y sección About */
+#about  {
+    position: relative;
+    background-color: #000000;
+    color: #ffffff;
+    text-align: center;
+    margin: 100px 0 0 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.about__photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    object-fit: cover;
+    object-position: top;
+}
+
+.about__description {
+    padding-top: 1rem;
+    font-size: 1.2rem;
+}
+
+.socials {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.socials-link {
+    color: #ffffff;
+    padding: 0.5rem;
+    margin-right: 0.5rem;
+    border: 2px solid #ffffff;
+    border-radius: 0.5rem;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    
+}
+
+.socials-link:focus-visible{
+    opacity: 0.75;
+    transform: translateY(-2px);
+}
+
+.socials-email {
+    cursor: text;
+    color: #ffffff;
+    padding-right: 1rem;
+    font-size: 1rem;
+}
+
+.socials-link:hover {
+    opacity: 0.75;
+    transform: translateY(-2px);
+}
+
+.socials-icon {
+    width: 28px;
+    height: 28px;
+    display: block;
+}
+
+/* Tarjetas de secciones principales */
+.section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #1f1f1f;
+    padding: 1rem;
+    margin-top: 1rem;
+    width: 50%;
+    border-radius: 20px;
+}
+
+.section__header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+}
+>>>>>>> Stashed changes
+
+.section__header__icon-svg {
+    display: block;
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+}
+
+<<<<<<< Updated upstream
 
 
+=======
+/* Habilidades */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+    align-items: start;
+}
 
+.skill-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.45rem;
+}
 
+.skill-item__label {
+    color: #ffffff;
+    text-align: center;
+}
+
+.skills-category {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.skills-category h3{
+    color:aquamarine;
+}
+
+.skills-grid__icons-languages {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+}
+
+.skills__icon-languages {
+    width: 64px;
+    height: 64px;
+    display: block;
+    flex-shrink: 0;
+}
+
+.skills-grid__icons-frameworks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    
+}
+
+.skills__icon-svg-frameworks {
+    width: 70px;
+    height: 70px;
+    display: block;
+    flex-shrink: 0;
+}
+
+.skills-grid__icons-DB {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+}
+
+.skills__icon-DB {
+    width: 80px;
+    height:80px;
+    display: block;
+    Color:#FFFFFF;
+    flex-shrink: 0;
+}
+
+.skills-grid__icons-IA {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+}
+
+.skills__icon-IA {
+    width: 50px;
+    height: 50px;
+    display: block;
+    flex-shrink: 0;
+}
+
+.projects__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    padding: 1rem;
+    background-color: #333333;
+    border: 1px #383737 solid;
+    border-radius: 14px;
+    box-sizing: border-box;
+}
+
+.project-card__media img {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.project-card__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    text-align: left;
+}
+
+.project-card__title {
+    color: #38bdf8;
+    font-size: 1.15rem;
+    margin: 0;
+}
+
+.project-card__description {
+    color: #f8fafc;
+    font-size: 0.92rem;
+    margin: 0;
+}
+
+.project-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px #717171 solid ;
+}
+
+.project-card__tech {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0;
+    margin: 0;
+}
+
+.project-card__tech svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: block;
+}
+
+.project-card__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.project-card__link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #6ee7b7;
+    background-color: #126154;
+    border: 1px solid #0c3827;
+    text-decoration: none;
+}
+
+.project-card__link-btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    display: block;
+}
+
+.project-card__link-btn:hover {
+    background-color: #0f392d;
+}
+
+.project-techs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.tech-label {
+    font-size: 1rem;
+    color: #e5e5e5;
+    font-weight: 500;
+}
+
+.tech-lista {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 14px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.tech-lista__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+    margin-top: 0.3rem;
+}
+
+.tech-svg {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+}
+
+.tech-nombre {
+    font-size: 0.75rem;
+    color: #d4d4d8;
+}
+
+.experience__info h3, .education__info h3{
+    color:#38bdf8;
+
+}
+.experience__info-job{
+    color: #bae6fd;
+}
+.education__info-date, .experience__info-date{
+    color: #adafb2;
+
+}
+
+/* Footer */
+.footer {
+    background-color: #000000;
+    width: 100%;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.footer__text {
+    font-size: 1rem;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.footer__attribution {
+    margin-top: 30px;
+}
+
+.footer__attribution-link {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+.footer__attribution-link:hover {
+    text-decoration: underline;
+}
+>>>>>>> Stashed changes
