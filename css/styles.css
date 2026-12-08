@@ -1,14 +1,6 @@
-<<<<<<< Updated upstream
 *{
     margin: 0;
     padding: 0;
-    font-family: Arial, sans-serif;
-    
-}
-
-html, body {
-=======
-* {
     box-sizing: border-box;
 }
 
@@ -16,13 +8,8 @@ html{
     scroll-behavior: smooth;
 }
 
-html, body, nav, header, footer, main, section, article, h1, h2, h3, h4, p, ul, li, a, span{
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-}
-
 body {
+    font-family: Arial, sans-serif;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -41,56 +28,23 @@ h2 {
 
 h3 {
     font-size: 1.2rem;
->>>>>>> Stashed changes
     margin: 0;
     padding: 0;
-    
-}
-
-<<<<<<< Updated upstream
-/* Configuración del body principal */
-body {
-    display: flex;              
-    flex-direction: column;     
-    min-height: 100vh;         
-    position: relative;       
-    z-index: -1;
-    background-color: black;           
-}
-
-p,h1, h2, h3, a {
-    color: white;
-    text-align: justify;
-=======
-h4 {
-    font-size: 1.0rem;
-    margin: 1rem 0;
 }
 
 p {
     font-size: 1.1rem;
     margin: 0.5rem;
->>>>>>> Stashed changes
 }
 
 /* Header y Navegación */
 .header {
     position: fixed;
-<<<<<<< Updated upstream
-    z-index: 1000;
     display: flex;             
-    align-items: center;       
-    padding: 0;                                                 
+    align-items: center;                                                    
     width: 100%;                         
-    
-=======
     z-index: 100;
-    display: flex;
-    align-items: center;
-    padding: 0;
-    width: 100%;
     background-color: #000000;
->>>>>>> Stashed changes
 }
 
 .nav-bar {
@@ -99,44 +53,29 @@ p {
     border-radius: 10px;
 }
 
-.nav__list {
+.nav-bar__list {
     justify-content: center;
     display: flex;
     list-style: none;
 }
 
-.nav__item {
+.nav-bar__item {
     display: inline-block;
-    margin: 0px;
     padding: 20px;
-    background-color: black;
     font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-<<<<<<< Updated upstream
-    font-size: 20px;
-=======
     font-size: 1.2rem;
     color: #ffffff;
->>>>>>> Stashed changes
     cursor: pointer;
     text-decoration: none;
     border-radius: 5px;
 }
 
-<<<<<<< Updated upstream
-.nav__item:hover{
-    background-color: white;
-    color: black;
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    
-}
-
-=======
-.nav__item:hover {
+.nav-bar__item:hover {
     background-color: #ffffff;
     color: #000000;
 }
 
-.nav__item:focus-visible {
+.nav-bar__item:focus-visible {
     outline: 2px solid #ffffff;
     outline-offset: -4px;
     background-color: #ffffff;
@@ -150,7 +89,7 @@ p {
 
 .socials-link:focus-visible,
 .skill-item:focus-visible,.project-card__tech svg:focus-visible,
-.project-card__link:focus-visible {
+.project-card__links:focus-visible {
     outline: 2px solid #ffffff;
     outline-offset: 6px;
     border-radius: 6px;
@@ -166,7 +105,6 @@ hr {
     margin-bottom: 20px;
 }
 
-/* Contenedor principal y sección About */
 #about  {
     position: relative;
     background-color: #000000;
@@ -234,7 +172,6 @@ hr {
     display: block;
 }
 
-/* Tarjetas de secciones principales */
 .section {
     display: flex;
     flex-direction: column;
@@ -254,7 +191,6 @@ hr {
     margin-bottom: 0.5rem;
     color: #ffffff;
 }
->>>>>>> Stashed changes
 
 .section__header__icon-svg {
     display: block;
@@ -263,11 +199,6 @@ hr {
     flex-shrink: 0;
 }
 
-<<<<<<< Updated upstream
-
-
-=======
-/* Habilidades */
 .skills-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -297,7 +228,7 @@ hr {
 }
 
 .skills-category h3{
-    color:aquamarine;
+    color: #3dd5b2;
 }
 
 .skills-grid__icons-languages {
@@ -324,7 +255,7 @@ hr {
     
 }
 
-.skills__icon-svg-frameworks {
+.skills__icon-frameworks {
     width: 70px;
     height: 70px;
     display: block;
@@ -384,7 +315,7 @@ hr {
 
 .project-card__media img {
     width: 100%;
-    aspect-ratio: 16 / 7;
+    aspect-ratio: 16/7;
     object-fit: cover;
     border-radius: 8px;
     display: block;
@@ -400,13 +331,11 @@ hr {
 .project-card__title {
     color: #38bdf8;
     font-size: 1.15rem;
-    margin: 0;
 }
 
 .project-card__description {
     color: #f8fafc;
     font-size: 0.92rem;
-    margin: 0;
 }
 
 .project-card__footer {
@@ -424,8 +353,6 @@ hr {
     flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
-    padding: 0;
-    margin: 0;
 }
 
 .project-card__tech svg {
@@ -477,7 +404,6 @@ hr {
 .tech-label {
     font-size: 1rem;
     color: #e5e5e5;
-    font-weight: 500;
 }
 
 .tech-lista {
@@ -486,8 +412,6 @@ hr {
     flex-wrap: wrap;
     gap: 14px;
     list-style: none;
-    margin: 0;
-    padding: 0;
 }
 
 .tech-lista__item {
@@ -511,7 +435,7 @@ hr {
 }
 
 .experience__info h3, .education__info h3{
-    color:#38bdf8;
+    color: #38bdf8;
 
 }
 .experience__info-job{
@@ -549,4 +473,3 @@ hr {
 .footer__attribution-link:hover {
     text-decoration: underline;
 }
->>>>>>> Stashed changes
