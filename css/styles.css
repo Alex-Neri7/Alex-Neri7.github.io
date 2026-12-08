@@ -41,31 +41,31 @@ p {
     margin: 0.5rem 0;      
 }
 
+/* Header y Navegación */
 .header {
     position: fixed;
     z-index: 100;
     display: flex;             
-    align-items: center;       
-    padding: 0;                                                 
+    align-items: center;                                                    
     width: 100%;                         
     background-color: #000000; 
 }
 
-.nav-bar{
+.nav-bar {
     width: 100%;
     border: 2px solid #ccc;
     border-radius: 10px;
     
 }
 
-.nav__list{
+.nav-bar__list {
     justify-content: center;
     display: flex;
     list-style: none;
 
 }
 
-.nav__item{
+.nav-bar__item {
     display: inline-block;
     margin: 0;
     padding: 20px;
@@ -73,8 +73,86 @@ p {
     font-size: 1.2rem;
     color: #ffffff; 
     cursor: pointer;
-    border-radius: 5px;
     text-decoration: none;
+    border-radius: 5px;
+}
+
+.nav-bar__item:hover {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.nav-bar__item:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: -4px;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/*Se añade un margen para que al seleccionar un enlace del menú, el contenido no quede oculto detrás de la barra de navegacion fija*/
+#about, #skills, #projects, #experience, #education, #contact  {
+    scroll-margin-top: 95px;
+}
+
+.socials-link:focus-visible,
+.skill-item:focus-visible,.project-card__tech svg:focus-visible,
+.project-card__links:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 6px;
+    border-radius: 6px;
+}
+
+/* Línea separadora */
+hr {
+    display: block;
+    width: 100%;
+    height: 1px;
+    border: none;
+    background-color: #ffffff;
+    margin-bottom: 20px;
+}
+
+#about  {
+    position: relative;
+    background-color: #000000;
+    color: #ffffff;
+    text-align: center;
+    margin: 100px 0 0 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.about__photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    object-fit: cover;
+    object-position: top;
+}
+
+.about__description {
+    padding-top: 1rem;
+    font-size: 1.2rem;
+}
+
+.socials {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.socials-link {
+    color: #ffffff;
+    padding: 0.5rem;
+    margin-right: 0.5rem;
+    border: 2px solid #ffffff;
+    border-radius: 0.5rem;
+    transition: transform 0.2s ease, opacity 0.2s ease;
     
 }
 
