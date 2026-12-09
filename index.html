@@ -3,6 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- configuración de la imagen de vista previa al compartir el link del portafolio-->
+    <meta name="description" content="Portafolio web de Jesús Alejandro Neri Castañeda. Ingeniero en TIC y Desarrollador Web Full-Stack Jr.">
+    <!-- Open Graph para vinculos en la mayoria de redes sociales -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://alex-neri7.github.io/">
+    <meta property="og:title" content="Alex Neri | Portafolio web">
+    <meta property="og:description" content="Ingeniero en Tecnologías de la Información y Comunicación | Desarrollador Web Full-Stack Jr.">
+    <meta property="og:image" content="https://alex-neri7.github.io/assets/img/preview.jpg">
+    <meta property="og:image:alt" content="Vista previa del sitio web">
+    <meta property="og:locale" content="es_MX">
+    <!-- exclusivo para twitter-->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Alex Neri | Portafolio web">
+    <meta name="twitter:description" content="Ingeniero en Tecnologías de la Información y Comunicación | Desarrollador Web Full-Stack Jr.">
+    <meta name="twitter:image" content="https://alex-neri7.github.io/assets/img/preview.jpg">
+    <meta name="twitter:image:alt" content="Vista previa del sitio web">
+
     <link rel="icon" href="assets/icons/favicon.png" type="image/png">
     <link rel="stylesheet" href="css/styles.css" />
     <script src="js/theme.js" defer></script>
@@ -112,6 +130,7 @@
             </ul>
         </nav>
 
+        <!--Uso de tabindex-1 para ocultar el boton al lector de voz por navegación con tabulador-->
         <button class="btn-theme-switch" tabindex="-1">
             <svg aria-hidden="true" class="lightmode-icon" ><use href="#svgrepo-432507" /></svg>
             <svg aria-hidden="true" class="darkmode-icon"><use href="#svgrepo-542577" /></svg>
@@ -155,6 +174,7 @@
             </div>
         </section>
 
+        <!--aria-labelledby para que la seccion sea nombrada con el titulo requerido-->
         <section id="skills" class="section" aria-labelledby="skills-title">
             <div class="section__header">
                 <svg viewBox="0 0 128 128" class="section__header__icon-svg" aria-hidden="true">
@@ -410,18 +430,18 @@
                 <h2 id="contact-title" class="contact__title">Contacto</h2>
             </div>
             <hr aria-hidden="true">
-            <div class="socials">
-                <a href="mailto:J.Alejandro_Neri@outlook.com" class="socials-link" aria-label="Abrir cliente de correo para enviar correo a J.Alejandro_Neri@outlook" title="Enviar correo a J.Alejandro_Neri@outlook">
-                    <svg class="socials-icon" aria-hidden="true" viewBox="0 0 1920 1920" fill="currentColor">
+            <div class="contact__socials">
+                <a href="mailto:J.Alejandro_Neri@outlook.com" class="contact__socials-link" aria-label="Abrir cliente de correo para enviar correo a J.Alejandro_Neri@outlook" title="Enviar correo a J.Alejandro_Neri@outlook">
+                    <svg class="contact__socials-icon" aria-hidden="true" viewBox="0 0 1920 1920" fill="currentColor">
                         <use href="#svgrepo-501173" />
                     </svg>
                 </a>
 
-                <span class="socials-email">J.Alejandro_Neri@outlook.com</span>
+                <span class="contact__socials-email">J.Alejandro_Neri@outlook.com</span>
 
                 <!-- Icon: file-user (Lucide Icons) — License: ISC -->
-                <a href="" target="_blank" rel="noopener noreferrer" class="socials-link" aria-label="Ver CV de Alex Neri" title="Ver CV de Alex Neri">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="socials-icon">
+                <a href="" target="_blank" rel="noopener noreferrer" class="contact__socials-link" aria-label="Ver CV de Alex Neri" title="Ver CV de Alex Neri">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="contact__socials-icon">
                         <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
                         <path d="M14 2v5a1 1 0 0 0 1 1h5" />
                         <path d="M16 22a4 4 0 0 0-8 0" />
@@ -429,14 +449,14 @@
                     </svg>
                 </a>
 
-                <a href="https://github.com/Alex-Neri7" target="_blank" rel="noopener noreferrer" class="socials-link" aria-label="Visitar perfil de GitHub" title="Visitar perfil de GitHub">
-                    <svg class="socials-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <a href="https://github.com/Alex-Neri7" target="_blank" rel="noopener noreferrer" class="contact__socials-link" aria-label="Visitar perfil de GitHub" title="Visitar perfil de GitHub">
+                    <svg class="contact__socials-icon" aria-hidden="true" viewBox="0 0 24 24">
                         <use href="#svgrepo-447165" />
                     </svg>
                 </a>
 
-                <a href="https://www.linkedin.com/in/neri-jesus/" target="_blank" rel="noopener noreferrer" class="socials-link" aria-label="Visitar perfil de LinkedIn" title="Visitar perfil de LinkedIn">
-                    <svg class="socials-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <a href="https://www.linkedin.com/in/neri-jesus/" target="_blank" rel="noopener noreferrer" class="contact__socials-link" aria-label="Visitar perfil de LinkedIn" title="Visitar perfil de LinkedIn">
+                    <svg class="contact__socials-icon" aria-hidden="true" viewBox="0 0 24 24">
                         <use href="#svgrepo-521725" />
                     </svg>
                 </a>
@@ -447,6 +467,8 @@
     <footer class="footer">
         <p class="footer__text">© 2026 Alex Neri — Portafolio web</p>
         <hr aria-hidden="true">
+
+        <!--seccion de atribuciones por uso de iconos con licencias-->
         <div class="footer__attribution">
             <a class="footer__attribution-link" href="https://www.flaticon.es/iconos-gratis/codigo" title="código iconos" target="_blank" rel="noopener noreferrer">
                 Código iconos creados por Magnific - Flaticon
