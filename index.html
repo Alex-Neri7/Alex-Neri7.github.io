@@ -23,7 +23,9 @@
 
     <link rel="icon" href="assets/icons/favicon.png" type="image/png">
     <link rel="stylesheet" href="css/styles.css" />
+    <!-- defer descarga los scripts en paralelo y los ejecuta al terminar de parsear el HTML, evitando que querySelector devuelva null -->
     <script src="js/theme.js" defer></script>
+    <script src="js/menu.js" defer></script>
     <title>Alex Neri | Portafolio web</title>
 </head>
 
@@ -71,12 +73,6 @@
             <path d="M19.5 17.5H9.5L9 14L17 11.5H9L8.5 8.5H24L23.5 12L17 14.5H23L22 24L16 26L10 24L9.5 19H12.5L13 21.5L16 22.5L19 21.5L19.5 17.5Z" fill="white"/>
         </symbol>
 
-        <!-- Python by vscode-icons Source: https://www.svgrepo.com/svg/374016/python/ License: MIT — https://www.svgrepo.com/page/licensing/#MIT Author/source link: https://github.com/vscode-icons/vscode-icons Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools  -->
-        <symbol viewBox="0 0 32 32" id="svgrepo-374016">
-            <path d="M15.885,2.1c-7.1,0-6.651,3.07-6.651,3.07V8.36h6.752v1H6.545S2,8.8,2,16.005s4.013,6.912,4.013,6.912H8.33V19.556s-.13-4.013,3.9-4.013h6.762s3.772.06,3.772-3.652V5.8s.572-3.712-6.842-3.712h0ZM12.153,4.237a1.214,1.214,0,1,1-1.183,1.244v-.02a1.214,1.214,0,0,1,1.214-1.214h0Z" fill="#387EB8"></path>
-            <path d="M16.085,29.91c7.1,0,6.651-3.08,6.651-3.08V23.65H15.985v-1h9.47S30,23.158,30,15.995s-4.013-6.912-4.013-6.912H23.64V12.4s.13,4.013-3.9,4.013H12.975S9.2,16.356,9.2,20.068V26.2s-.572,3.712,6.842,3.712h.04Zm3.732-2.147A1.214,1.214,0,1,1,21,26.519v.03a1.214,1.214,0,0,1-1.214,1.214h.03Z" fill="#FFC331"></path>
-        </symbol>
-
         <!-- React by Garuda Technology Source: https://www.svgrepo.com/svg/452092/react/ License: MIT — https://www.svgrepo.com/page/licensing/#MIT Author/source link: https://github.com/garudatechnologydevelopers/sketch-icons Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools  -->
         <symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" id="svgrepo-452092">
             <path d="M18.6789 15.9759C18.6789 14.5415 17.4796 13.3785 16 13.3785C14.5206 13.3785 13.3211 14.5415 13.3211 15.9759C13.3211 17.4105 14.5206 18.5734 16 18.5734C17.4796 18.5734 18.6789 17.4105 18.6789 15.9759Z" fill="#53C1DE"/>
@@ -119,10 +115,10 @@
     </svg>
 
     <header class="header">
-        <nav class="nav-bar">
-            <ul class="nav-bar__list">
+        <nav class="nav-bar" aria-label="Navegación principal">
+            <ul id="nav-menu" class="nav-bar__list">
                 <li><a href="#about" aria-label="Ir a la sección de información sobre mi" class="nav-bar__item">Sobre mi</a></li>
-                <li><a href="#skills" aria-label="Ir a la sección de habilidades" class="nav-bar__item">Habilidades</a></l>
+                <li><a href="#skills" aria-label="Ir a la sección de habilidades" class="nav-bar__item">Habilidades</a></li>
                 <li><a href="#projects" aria-label="Ir a la sección de proyectos" class="nav-bar__item">Proyectos</a></li>
                 <li><a href="#experience" aria-label="Ir a la sección de experiencia laboral" class="nav-bar__item">Experiencia laboral</a></li>
                 <li><a href="#education" aria-label="Ir a la sección de formación académica" class="nav-bar__item">Formación académica</a></li>
@@ -135,13 +131,27 @@
             <svg aria-hidden="true" class="lightmode-icon" ><use href="#svgrepo-432507" /></svg>
             <svg aria-hidden="true" class="darkmode-icon"><use href="#svgrepo-542577" /></svg>
         </button>
+
+        <!-- Botón de menú en pantallas de móvil, aria-expanded para avisar a l lector  de voz si está abierto o no el menú, aria-controls para indicar que elemento controla este botón -->
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú de navegación">
+            <svg aria-hidden="true" class="nav-toggle__icon nav-toggle__icon--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+            <svg aria-hidden="true" class="nav-toggle__icon nav-toggle__icon--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+        </button>
     </header>
 
-    <main id="about">
-        <section class="about__section">
+    <main id="hero">
+        <section id="about" class="about__section">
             <img class="about__photo" src="assets/img/Foto_perfil.jpg" alt="Foto de perfil de Alex Neri">
             <h1>Hola, soy Jesús Alejandro Neri Castañeda</h1>
-            <p class="about__description">Ingeniero en Tecnologías de la Información y Comunicación | Desarrollador Web Full-Stack Jr.</p>
+            <span class="about__degree">Ingeniero en Tecnologías de la Información y Comunicación.</span>
+                <p class="about__description">Cuento con conocimientos en bases de datos relacionales (MySQL, SQL Server) y desarrollo web, y actualmente aprendo y practico sobre el ecosistema IBM i (AS/400) y la programación en RPG Full Free con SQL embebido utilizando el servidor PUB400.</p>
             <div class="socials">
                 <a href="mailto:J.Alejandro_Neri@outlook.com" class="socials-link" aria-label="Abrir cliente de correo para enviar correo a J.Alejandro_Neri@outlook" title="Enviar correo a J.Alejandro_Neri@outlook">
                     <svg class="socials-icon" aria-hidden="true" viewBox="0 0 1920 1920" fill="currentColor">
@@ -185,8 +195,33 @@
             <hr aria-hidden="true">
             
             <div class="skills-grid">
+
                 <article class="skills-category">
-                    <h3 tabindex="0">Lenguajes</h3>
+                    <h3 tabindex="0">IBM i y Bases de Datos</h3>
+                    <div class="skills-grid__icons-DB">
+                        <div class="skill-item">
+                            <svg class="skills__icon-DB" role="img" aria-label="MySQL" tabindex="0">
+                            <use href="#svgrepo-342053" />
+                            </svg>
+                            <!-- aria-hidden evita lectura duplicada en lectores de pantalla porque el icono superior ya tiene aria-label -->
+                            <span class="skill-item__label" aria-hidden="true">MySQL</span>
+                        </div>
+
+                        <div class="skill-item">
+                            <svg class="skills__icon-DB" role="img" aria-label="SQL Server" tabindex="0">
+                            <use href="#svgrepo-473725" />
+                            </svg>
+                            <span class="skill-item__label" aria-hidden="true">SQL Server</span>
+                        </div>
+                    </div>
+                    <div class="skills-badges" aria-label="Plataforma y lenguaje IBM i">
+                        <span class="skill-badge" tabindex="0">IBM i / AS/400</span>
+                        <span class="skill-badge" tabindex="0">RPG Full Free</span>
+                    </div>
+                </article>
+
+                <article class="skills-category">
+                    <h3 tabindex="0">Desarrollo web</h3>
                     <div class="skills-grid__icons-languages">
                         <div class="skill-item">
                             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" tabindex="0" alt="HTML5" class="skills__icon-languages" />
@@ -209,57 +244,25 @@
                             <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" tabindex="0" alt="TypeScript" class="skills__icon-languages" />
                             <span class="skill-item__label" aria-hidden="true">TypeScript</span>
                         </div>
-
                         <div class="skill-item">
-                            <svg class="skills__icon-languages" role="img" aria-label="Python" tabindex="0" >
-                            <use href="#svgrepo-374016" />
-                            </svg>
-                            <span class="skill-item__label" aria-hidden="true">Python</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="skills-category">
-                    <h3 tabindex="0">Frameworks y Librerías</h3>
-                    <div class="skills-grid__icons-frameworks">
-                        <div class="skill-item">
-                            <svg class="skills__icon-frameworks" role="img" aria-label="React" tabindex="0">
-                            <use href="#svgrepo-452092"  />
+                            <svg class="skills__icon-languages" role="img" aria-label="React" tabindex="0">
+                            <use href="#svgrepo-452092" />
                             </svg>
                             <span class="skill-item__label" aria-hidden="true">React</span>
                         </div>
 
                         <div class="skill-item">
-                            <svg class="skills__icon-frameworks" role="img" aria-label="Next.js" tabindex="0">
+                            <svg class="skills__icon-languages" role="img" aria-label="Next.js" tabindex="0">
                             <use href="#svgrepo-306466" />
                             </svg>
                             <span class="skill-item__label" aria-hidden="true">Next.js</span>
                         </div>
 
                         <div class="skill-item">
-                            <svg class="skills__icon-frameworks" role="img" aria-label="Tailwind CSS" tabindex="0">
+                            <svg class="skills__icon-languages" role="img" aria-label="Tailwind CSS" tabindex="0">
                             <use href="#svgrepo-306831" />
                             </svg>
                             <span class="skill-item__label" aria-hidden="true">Tailwind CSS</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="skills-category">
-                    <h3 tabindex="0">Base de datos</h3>
-                    <div class="skills-grid__icons-DB">
-                        <div class="skill-item">
-                            <svg class="skills__icon-DB" role="img" aria-label="MySQL" tabindex="0">
-                            <use href="#svgrepo-342053" />
-                            </svg>
-                            <span class="skill-item__label" aria-hidden="true">MySQL</span>
-                        </div>
-
-                        <div class="skill-item">
-                            <svg class="skills__icon-DB" role="img" aria-label="SQL Server" tabindex="0">
-                            <use href="#svgrepo-473725" />
-                            </svg>
-                            <span class="skill-item__label" aria-hidden="true">SQL Server</span>
                         </div>
                     </div>
                 </article>

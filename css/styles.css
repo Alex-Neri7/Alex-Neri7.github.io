@@ -29,7 +29,7 @@
     --opencode-inner: #4B4B4B;
 }
 
-/*colores del modo claro */
+/*colores del modo claro: sobreescribe las variables de :root cuando <html> tiene data-theme="light" */
 [data-theme="light"] {
     --bg-base: #f8fafc;
     --bg-section: #ffffff;
@@ -94,44 +94,62 @@ h3 {
     padding: 0;
 }
 
+span {
+    font-size: 1rem;
+    margin: 0.5rem;
+}
+
 p {
     font-size: 1rem;
     margin: 0.5rem;
 }
 
+/* En móvil el header alinea los controles a la derecha y oculta la caja de .nav-bar mientras está cerrado */
 .header {
-    position: absolute;
+    position: fixed;
+    top: 0;
+    left: 0;
     display: flex;
+    justify-content: flex-end;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.35rem 0.5rem;
+    gap: 0.5rem;
+    padding: 0.5rem;
     width: 100%;
     z-index: 100;
     background-color: var(--bg-base);
 }
 
 .nav-bar {
-    flex: 1;
-    min-width: 0;
-    width: 100%;
-    border: 2px solid var(--border-nav);
-    border-radius: 10px;
+    border: none;
 }
 
+/* Desplegable flotante con position: absolute para abrirse en vertical sin empujar el contenido hacia abajo */
 .nav-bar__list {
-    justify-content: center;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.15rem;
-    padding: 0.25rem;
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    right: 0.5rem;
+    width: min(260px, calc(100% - 1rem));
+    background-color: var(--bg-section);
+    border: 2px solid var(--border-nav);
+    border-radius: 10px;
+    padding: 0.5rem;
+    gap: 0.25rem;
     list-style: none;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.nav-bar__list.is-open {
+    display: flex;
 }
 
 .nav-bar__item {
-    display: inline-block;
-    padding: 0.45rem 0.6rem;
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
     font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    font-size: 0.85rem;
+    font-size: 1rem;
     color: var(--text-primary);
     cursor: pointer;
     text-decoration: none;
@@ -160,6 +178,7 @@ p {
     padding: 0.6rem;
     flex-shrink: 0;
     cursor: pointer;
+    justify-items: center;
 }
 
 .btn-theme-switch:hover{
@@ -172,6 +191,49 @@ p {
     outline-offset: -4px;
     color: var(--nav-hover-text);
     background-color: var(--nav-hover-bg);
+}
+
+.nav-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 2px solid var(--border-focus);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 0.6rem;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.nav-toggle:hover,
+.nav-toggle:focus-visible {
+    color: var(--nav-hover-text);
+    background-color: var(--nav-hover-bg);
+}
+
+.nav-toggle:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: -4px;
+}
+
+.nav-toggle__icon {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+/* Sincroniza el icono visible directamente con el atributo aria-expanded controlado desde menu.js */
+.nav-toggle__icon--close {
+    display: none;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__icon--open {
+    display: none;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__icon--close {
+    display: block;
 }
 
 .darkmode-icon { 
@@ -216,19 +278,30 @@ hr {
     margin-bottom: 20px;
 }
 
-#about  {
+#hero  {
     position: relative;
     background-color: var(--bg-base);
     color: var(--text-primary);
     text-align: center;
-    margin: 130px 0 0 0;
-    padding: 0 1rem;
+    margin: 50px 0 0 0;
+    padding: 0 1rem 2rem;
     width: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 1.5rem;
     z-index: 10;
+}
+
+.about__section{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 95vw;
+    height: auto;
+    padding: 1.25rem 0 2rem;
 }
 
 .about__photo {
@@ -240,9 +313,18 @@ hr {
     object-position: top;
 }
 
-.about__description {
-    padding-top: 1rem;
-    font-size: 1rem;
+.about__degree{
+    display: block;
+    font-size: 1.1rem;
+    color: var(--accent-primary);
+    margin: 0.5rem 0 0 0;
+}
+
+.about__description{
+    margin: 1rem auto 0;
+    text-align: center;
+    line-height: 1.6;
+    font-size: 1.05rem;
 }
 
 .socials {
@@ -275,6 +357,7 @@ hr {
     color: var(--text-primary);
     padding-right: 0;
     font-size: 0.9rem;
+    /* Permite cortar el correo en pantallas muy angostas para evitar scroll horizontal */
     overflow-wrap: anywhere;
 }
 
@@ -295,7 +378,6 @@ hr {
     align-items: center;
     background-color: var(--bg-section);
     padding: 1rem;
-    margin-top: 1rem;
     width: 92%;
     border-radius: 20px;
 }
@@ -343,10 +425,35 @@ hr {
     flex-direction: column;
     align-items: center;
     gap: 1rem;
+    width: 100%;
+    height: 100%;
+    padding: 1.25rem 1rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 14px;
 }
 
 .skills-category h3{
     color: var(--accent-skills);
+}
+
+.skills-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 0.25rem;
+}
+
+.skill-badge {
+    margin: 0;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    background-color: var(--bg-section);
+    border: 1px solid var(--border-focus);
 }
 
 .skills-grid__icons-languages {
@@ -364,22 +471,6 @@ hr {
     flex-shrink: 0;
 }
 
-.skills-grid__icons-frameworks {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 1.25rem;
-    
-}
-
-.skills__icon-frameworks {
-    width: 56px;
-    height: 56px;
-    display: block;
-    flex-shrink: 0;
-    color: var(--text-primary);
-}
 
 .skills-grid__icons-DB {
     display: flex;
@@ -499,15 +590,17 @@ hr {
 .project-card__link-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.4rem 0.75rem;
+    padding: 0.2rem 0.40rem;
     border-radius: 8px;
-    font-size: 0.85rem;
-    font-weight: 500;
     color: var(--projects-btn-text);
     background-color: var(--projects-btn-bg);
     border: 1px solid var(--projects-btn-border);
     text-decoration: none;
+}
+
+.project-card__link-btn span{
+    font-size: 0.8rem;
+    font-weight: 500;
 }
 
 .project-card__link-btn svg {
@@ -668,50 +761,83 @@ hr {
         font-size: 1.05rem;
     }
 
-    /*que el header junto con el nav.bar y boton de cambio de modo se mantengan fijos*/
     .header {
+        justify-content: flex-start;
         gap: 0;
         padding: 0;
-        position: fixed;
-        display: flex;
+    }
+
+    .nav-toggle {
+        display: none;
+    }
+
+    .nav-bar {
+        flex: 1;
+        min-width: 0;
+        width: 100%;
+        border: 2px solid var(--border-nav);
+        border-radius: 10px;
     }
 
     .nav-bar__list {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        position: static;
+        width: auto;
+        background-color: transparent;
+        border: none;
+        border-radius: 0;
+        padding: 0.25rem;
         gap: 0.25rem;
-        padding: 0;
+        box-shadow: none;
     }
 
     .nav-bar__item {
-        padding: 0.9rem 1rem;
-        font-size: 0.95rem;
+        display: inline-block;
+        width: auto;
+        padding: 0.45rem 0.6rem;
+        padding-left: 10px;
+        font-size: 1.02rem;
     }
 
     .btn-theme-switch {
-        padding: 1rem;
+        width: 55px;
+        height: 55px;
     }
 
-    .lightmode-icon,
+    
+    .lightmode-icon {
+        width: 20px;
+        height: 20px;
+    }
+
     [data-theme="light"] .darkmode-icon {
-        width: 18px;
-        height: 18px;
+        width: 20px;
+        height: 20px;
     }
 
-    [data-theme="light"] .darkmode-icon {
-        width: 18px;
-        height: 18px;
+    #hero {
+        margin: 130px 0 0 0;
+        padding: 0 1.5rem 2.5rem;
     }
 
-    #about {
-        padding: 0 1.5rem;
+    .about__section{
+        width: 80vw;
+        /* 100vh actúa como respaldo para navegadores sin soporte de svh (small viewport height) */
+        min-height: calc(100vh - 130px);
+        min-height: calc(100svh - 130px);
+        padding: 1.5rem 0 3rem;
     }
 
     .about__photo {
-        width: 200px;
-        height: 200px;
+        width: 250px;
+        height: 250px;
     }
 
-    .about__description {
-        font-size: 1.2rem;
+    .about__degree {
+        font-size: 1.3rem;
     }
 
     .socials {
@@ -745,35 +871,34 @@ hr {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    /* Si hay un número impar de categorías, la última ocupa ambas columnas para evitar espacios vacíos en la grilla */
+    .skills-category:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
     .skill-item__label {
         font-size: 1rem;
     }
 
     .skills-grid__icons-languages,
-    .skills-grid__icons-frameworks,
     .skills-grid__icons-DB,
     .skills-grid__icons-IA {
         gap: 2rem;
     }
 
     .skills__icon-languages {
-        width: 64px;
-        height: 64px;
-    }
-
-    .skills__icon-frameworks {
-        width: 70px;
-        height: 70px;
+        width: 40px;
+        height: 40px;
     }
 
     .skills__icon-DB {
-        width: 80px;
-        height: 80px;
+        width: 60px;
+        height: 60px;
     }
 
     .skills__icon-IA {
-        width: 50px;
-        height: 50px;
+        width: 30px;
+        height: 30px;
     }
 
     .project-card {
@@ -830,10 +955,18 @@ hr {
         font-size: 1.1rem;
     }
 
+    /*que el header junto con el nav.bar y boton de cambio de modo se mantengan fijos*/
+    .header {
+        gap: 0;
+        padding: 0;
+        position: fixed;
+        display: flex;
+    }
 
     .nav-bar__list {
         flex-wrap: nowrap;
         gap: 0;
+        padding: 0;
     }
 
     .nav-bar__item {
@@ -843,8 +976,8 @@ hr {
 
     .btn-theme-switch {
         padding: 20px;
-        width: 65px;
-        height: 65px;
+        width: 74px;
+        height: 74px;
     }
 
     
@@ -858,8 +991,27 @@ hr {
         height: 25px;
     }
 
-    #about {
-        padding: 0;
+    .about__section{
+    width: 50vw;
+    }
+
+    .about__photo {
+    width: 300px;
+    height: 300px;
+
+    }
+
+    .about__description{
+        margin-top: 24px;
+        font-size: 1.1rem;
+    }
+
+    .socials{
+        margin-top: 40px;
+    }
+
+    #hero {
+        padding: 0 0 2.5rem;
     }
 
     .section {
